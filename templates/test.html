@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Socket Connection</title>
+</head>
+<body>
+    <h1>Socket Connection Test</h1>
+    <div id="status">Connecting...</div>
+    <div id="result"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+    <script>
+        const socket = io();
+        
+        socket.on('connect', function() {
+            document.getElementById('status').innerHTML = '✅ Connected!';
+            console.log('Connected to server');
+            
+            // Test sending an event
+            socket.emit('analyze_image', {
+                image: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAEAAQADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAECAwT/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCwAA8A/9k=',
+                category: 'metal_nut'
+            });
+        });
+        
+        socket.on('analysis_result', function(data) {
+            document.getElementById('result').innerHTML = '✅ Analysis Result: ' + JSON.stringify(data);
+            console.log('Analysis result:', data);
+        });
+        
+        socket.on('analysis_error', function(data) {
+            document.getElementById('result').innerHTML = '❌ Error: ' + JSON.stringify(data);
+            console.log('Analysis error:', data);
+        });
+        
+        socket.on('disconnect', function() {
+            document.getElementById('status').innerHTML = '❌ Disconnected';
+        });
+    </script>
+</body>
+</html>
